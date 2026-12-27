@@ -10,4 +10,5 @@ export const routes: Route[] = [
   { path: '/pricing', label: 'Pricing', pageFile: 'PricingPage' },
   { path: '/about', label: 'About', pageFile: 'AboutPage' },
   { path: '/contact', label: 'Contact', pageFile: 'ContactPage' },
+  { path: '/privacy', label: 'Privacy Policy', pageFile: 'PrivacyPolicyPage' },
 ];

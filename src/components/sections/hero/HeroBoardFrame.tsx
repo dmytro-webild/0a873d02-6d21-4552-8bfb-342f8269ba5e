@@ -1,10 +1,11 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { List } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { MotionMedia } from "@/components/kit/Media";
+import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -18,8 +19,9 @@ type HeroBoardFrameProps = {
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
+  boardContent?: ReactNode;
   kpis?: Kpi[];
   introDelay?: number;
   ariaLabel?: string;
@@ -79,6 +81,7 @@ const HeroBoardFrame = ({
   secondaryButton,
   imageSrc,
   imageAlt = "",
+  boardContent,
   kpis = [],
   introDelay = 0,
   ariaLabel,
@@ -124,16 +127,16 @@ const HeroBoardFrame = ({
         )}
 
         {(primaryButton || secondaryButton) && (
-          <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,3rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1.25rem]">
+          <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,2.75rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1rem]">
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary btn-lg">
+              <SmartLink href={primaryButton.href} className="btn-primary btn-lg">
                 {primaryButton.text}
-              </a>
+              </SmartLink>
             )}
             {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
+              <SmartLink href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
                 {secondaryButton.text}
-              </a>
+              </SmartLink>
             )}
           </motion.div>
         )}
@@ -147,22 +150,33 @@ const HeroBoardFrame = ({
           transition={{ duration: 0.01, delay: introDelay + BOARD_AT }}
           className="rounded-[var(--radius-card)] bg-card p-[clamp(0.375rem,1vw,0.75rem)]"
         >
-          <motion.div
-            initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-            transition={{ ...calm, delay: introDelay + BOARD_AT }}
-            className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9]"
-          >
-            <MotionMedia
-              src={imageSrc}
-              alt={imageAlt}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              style={{ y: imageY, scale: 1.12 }}
-              className="size-full object-cover"
-            />
-          </motion.div>
+          {boardContent ? (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, clipPath: "inset(4% 4% 4% 4% round 16px)" }}
+              animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+              transition={{ ...calm, delay: introDelay + BOARD_AT }}
+              className="overflow-hidden rounded-[var(--radius-image)]"
+            >
+              {boardContent}
+            </motion.div>
+          ) : imageSrc ? (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
+              animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+              transition={{ ...calm, delay: introDelay + BOARD_AT }}
+              className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9]"
+            >
+              <MotionMedia
+                src={imageSrc}
+                alt={imageAlt}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                style={{ y: imageY, scale: 1.12 }}
+                className="size-full object-cover"
+              />
+            </motion.div>
+          ) : null}
         </motion.div>
         {kpis.slice(0, 3).map((kpi, i) => (
           <KpiCard key={`${i}-${kpi.label}`} kpi={kpi} index={i} progress={progress} delay={introDelay + BOARD_AT + 0.4 + i * 0.12} />

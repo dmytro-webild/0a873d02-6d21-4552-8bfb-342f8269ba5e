@@ -1,40 +1,42 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
 
 export default function Layout() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 80);
+      return () => window.clearTimeout(timer);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [pathname, hash]);
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="white" data-pattern="glow">
       <header data-webild-section="Header">
         <NavbarFloatingPill
           brand="ChlorDesk"
           navItems={[
-            {
-              name: "Features",
-              href: "#services"
-            },
-            {
-              name: "App Preview",
-              href: "#gallery-tilt-cards"
-            },
-            {
-              name: "Pricing",
-              href: "#pricing"
-            },
-            {
-              name: "FAQ",
-              href: "#faq-tray-accordion-1"
-            },
-            {
-              name: "Contact",
-              href: "#contact-dark-form-card"
-            }
+            { name: "Home", href: "/" },
+            { name: "Features", href: "/features" },
+            { name: "Pricing", href: "/pricing" },
+            { name: "About", href: "/about" },
+            { name: "Contact", href: "/contact" },
           ]}
           cta={{
-            text: "Early Access",
-            href: "#contact-dark-form-card"
+            text: "Join early access",
+            href: "/contact",
           }}
-          introDelay={1.2}
+          introDelay={pathname === "/" ? 1.15 : 0}
         />
       </header>
       <main className="flex-grow" data-button="pill" data-card="white" data-pattern="glow">
@@ -46,67 +48,37 @@ export default function Layout() {
           wordmark="ChlorDesk."
           columns={[
             {
-              title: "Product",
+              title: "Pages",
               links: [
-                {
-                  text: "Features",
-                  href: "#services"
-                },
-                {
-                  text: "Field App",
-                  href: "#gallery-tilt-cards"
-                },
-                {
-                  text: "Pricing",
-                  href: "#pricing"
-                },
-                {
-                  text: "FAQ",
-                  href: "#faq-tray-accordion-1"
-                }
-              ]
+                { text: "Home", href: "/" },
+                { text: "Features", href: "/features" },
+                { text: "Pricing", href: "/pricing" },
+                { text: "About", href: "/about" },
+                { text: "Contact", href: "/contact" },
+              ],
             },
             {
-              title: "Company",
+              title: "Features",
               links: [
-                {
-                  text: "About Us",
-                  href: "#home"
-                },
-                {
-                  text: "Early Access",
-                  href: "#contact-dark-form-card"
-                },
-                {
-                  text: "Fresno, CA",
-                  href: "#contact-dark-form-card"
-                }
-              ]
+                { text: "Offline Field App", href: "/features#offline-app" },
+                { text: "Daily Routes", href: "/features#daily-routes" },
+                { text: "Dosing Help", href: "/features#dosing-help" },
+                { text: "Bids & Repairs", href: "/features#bids-repairs" },
+              ],
             },
             {
-              title: "Resources",
+              title: "More Tools",
               links: [
-                {
-                  text: "Route Management",
-                  href: "#services"
-                },
-                {
-                  text: "Chemical Dosing",
-                  href: "#services"
-                },
-                {
-                  text: "Tech Permissions",
-                  href: "#gallery-tilt-cards"
-                }
-              ]
+                { text: "Visit Reports", href: "/features#visit-reports" },
+                { text: "Parts & Pricing", href: "/features#parts-pricing" },
+                { text: "Roles & Permissions", href: "/features#permissions" },
+                { text: "Early Access", href: "/contact" },
+              ],
             },
             {
               title: "Contact",
               links: [
-                {
-                  text: "hello@chlordesk.com",
-                  href: "mailto:hello@chlordesk.com"
-                },
+                { text: "hello@chlordesk.com", href: "mailto:hello@chlordesk.com" },
                 {
                   text: "Privacy Policy",
                   href: "#"
@@ -114,9 +86,10 @@ export default function Layout() {
                 {
                   text: "Terms of Service",
                   href: "#"
-                }
-              ]
-            }
+                },
+                { text: "Fresno, California", href: "/about" },
+              ],
+            },
           ]}
           copyright="© 2026 ChlorDesk. All rights reserved."
           topText="Back to top"

@@ -76,8 +76,8 @@ export default function HomePage() {
               tag: "Team Control",
               title: "Roles and permissions",
               description: "Each tech sees only the routes, pricing, and tools their role needs.",
-              imageSrc: "photo://swimming pool maintenance technician testing clear backyard pool water",
-              imageAlt: "Pool service technician testing water chemistry beside a clear residential pool",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-smartphone-with-blank-white-screen_273609-14338.jpg",
+              imageAlt: "swimming pool maintenance technician testing clear backyard pool water",
             },
             {
               tag: "Visit Reports",
@@ -102,8 +102,8 @@ export default function HomePage() {
               tag: "Every Stop",
               description: "Record chemical readings, chemicals added, photos, and gate notes at every pool.",
               href: "/features#stop-logs",
-              imageSrc: "photo://clear blue residential swimming pool patio in sunny california backyard",
-              imageAlt: "Clear blue residential swimming pool in a sunny California backyard",
+              imageSrc: "https://img.b2bpic.net/free-photo/friends-sitting-pool_23-2147814691.jpg",
+              imageAlt: "Friends sitting at the pool",
             },
             {
               title: "Filter Cleans & Repairs",
@@ -118,8 +118,8 @@ export default function HomePage() {
               tag: "Catalog",
               description: "Keep common parts and pricing organized so quotes stay consistent.",
               href: "/features#parts-pricing",
-              imageSrc: "photo://swimming pool pump filtration equipment neatly installed outdoors",
-              imageAlt: "Swimming pool pump and filtration equipment neatly installed on a concrete pad",
+              imageSrc: "https://img.b2bpic.net/free-photo/growing-plants-equipment_23-2148928473.jpg",
+              imageAlt: "Growing plants equipment",
             },
           ]}
         />
@@ -199,8 +199,8 @@ export default function HomePage() {
               text: "Read our story",
               href: "/about",
             },
-            imageSrc: "photo://bright sunlit blue swimming pool water ripples close up clean fresh",
-            imageAlt: "Bright sunlit blue swimming pool water ripples",
+            imageSrc: "https://img.b2bpic.net/free-photo/view-water-motion_23-2150787062.jpg",
+            imageAlt: "View of water in motion",
           }}
         />
       </div>

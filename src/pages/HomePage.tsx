@@ -20,7 +20,7 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Built in Fresno, CA · For 2 to 25 tech crews"
           title="Run your pool routes, not your paperwork."
-          description="Simple pool service management software built by a working pool company owner in Fresno, California — offline-ready for the field and clear for the office."
+          description="Simple pool service management software for small and mid-size pool companies — offline-ready for the field and clear for the office."
           primaryButton={{
             text: "Join the early access list",
             href: "/contact",
@@ -187,17 +187,17 @@ export default function HomePage() {
               description: "$90 per field tech per month with unlimited pools. Office and owner logins on the desktop web app are included.",
             },
             {
-              title: "Who built ChlorDesk?",
-              description: "ChlorDesk is built by a working pool service company owner in Fresno, California who got tired of software made by people who've never cleaned a filter.",
+              title: "How does early access work?",
+              description: "ChlorDesk hasn't launched publicly yet. Join the early access list and we'll reach out by email as spots open.",
             },
           ]}
           help={{
-            label: "From Fresno, CA",
-            title: "Built by a working pool owner",
-            description: "Have a question about how ChlorDesk fits your routes? Email hello@chlordesk.com or read the full story on our About page.",
+            label: "Questions?",
+            title: "Get in touch with us",
+            description: "Have a question about how ChlorDesk fits your routes? Email hello@chlordesk.com or reach out on our Contact page.",
             cta: {
-              text: "Read our story",
-              href: "/about",
+              text: "Join the early access list",
+              href: "/contact",
             },
             imageSrc: "https://img.b2bpic.net/free-photo/view-water-motion_23-2150787062.jpg",
             imageAlt: "View of water in motion",

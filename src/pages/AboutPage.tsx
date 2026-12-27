@@ -44,11 +44,11 @@ export default function AboutPage() {
             tag="h1"
             immediate
             byLine
-            text="Built by a pool service owner who was tired of bad tools."
+            text="Built for pool service teams who want simpler tools."
             className="mt-5 max-w-[16ch] text-[length:var(--text-display)] leading-[1.12] tracking-[var(--heading-tracking)]"
           />
           <p className="mt-5 max-w-[38rem] text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
-            Too much pool software feels like it was designed by people who’ve never cleaned a filter, chased a gate code, or balanced a backyard pool in Fresno summer heat. ChlorDesk is being built to fix that.
+            ChlorDesk is being built for small and mid-size pool service companies that want fast daily routes, reliable offline logging, and straightforward office visibility.
           </p>
         </div>
       </section>
@@ -82,7 +82,7 @@ export default function AboutPage() {
               When you run a small or mid-size pool company, software is supposed to give your day back — not add extra taps, broken offline screens, and confusing menus nobody on the crew wants to touch.
             </p>
             <p className="text-[length:var(--text-body-lg)] leading-[1.65] text-muted-foreground">
-              A working pool service owner in Fresno started ChlorDesk after years of fighting tools made by people who’ve never cleaned a DE grid, waited for a backyard signal to load, or caught an unapproved bid before it went to a homeowner.
+              ChlorDesk is designed around the practical work of running pool routes — from checking stops and logging water chemistry to coordinating repairs and filter cleans without fighting cluttered menus.
             </p>
             <p className="text-[length:var(--text-body-lg)] leading-[1.65] text-muted-foreground">
               The goal is simple: keep field techs fast on their phones, give owners clear visibility on the desktop web app, and keep pricing straightforward as your routes grow.
@@ -92,7 +92,7 @@ export default function AboutPage() {
                 Explore features
               </SmartLink>
               <SmartLink href="/contact" className="btn-secondary bg-card">
-                Join early access
+                Join the early access list
               </SmartLink>
             </div>
           </Reveal>

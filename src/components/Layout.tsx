@@ -79,14 +79,6 @@ export default function Layout() {
               title: "Contact",
               links: [
                 { text: "hello@chlordesk.com", href: "mailto:hello@chlordesk.com" },
-                {
-                  text: "Privacy Policy",
-                  href: "#"
-                },
-                {
-                  text: "Terms of Service",
-                  href: "#"
-                },
                 { text: "Fresno, California", href: "/about" },
               ],
             },

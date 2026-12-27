@@ -33,7 +33,7 @@ export default function Layout() {
             { name: "Contact", href: "/contact" },
           ]}
           cta={{
-            text: "Join early access",
+            text: "Join the early access list",
             href: "/contact",
           }}
           introDelay={pathname === "/" ? 1.15 : 0}

@@ -21,7 +21,7 @@ export default function EarlyAccessFormSection({
   title = "Join the early access list",
   description = "Tell us a little about your crew. We're onboarding small and mid-size pool service companies first.",
   formTitle = "Reserve your spot",
-  submitText = "Join early access",
+  submitText = "Join the early access list",
   showContactSide = true,
   className = "",
 }: EarlyAccessFormSectionProps) {
@@ -139,7 +139,7 @@ export default function EarlyAccessFormSection({
                   min={1}
                   max={500}
                   required
-                  placeholder="e.g. 6"
+                  placeholder="How many techs?"
                   disabled={form.sent}
                   className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-accent disabled:opacity-60"
                 />

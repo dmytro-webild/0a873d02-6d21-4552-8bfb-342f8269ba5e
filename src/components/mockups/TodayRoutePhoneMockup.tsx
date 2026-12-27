@@ -19,15 +19,14 @@ type StopStatus = "done" | "active" | "upcoming";
 
 type RouteStop = {
   id: string;
-  order: number;
   address: string;
   neighborhood: string;
-  gateCode: string;
-  driveTime: string;
+  gateNote: string;
+  statusNote: string;
   serviceType: string;
-  ph: string;
-  chlorine: string;
-  alkalinity: string;
+  phStatus: string;
+  chlorineStatus: string;
+  alkalinityStatus: string;
   dosingNote: string;
   addedChemical: string;
   poolNote: string;
@@ -38,66 +37,62 @@ type RouteStop = {
 const SAMPLE_STOPS: RouteStop[] = [
   {
     id: "bullard",
-    order: 1,
-    address: "1420 E Bullard Ave",
+    address: "E Bullard Ave",
     neighborhood: "Northeast Fresno",
-    gateCode: "#4821",
-    driveTime: "Completed 7:48 AM",
+    gateNote: "Gate code saved",
+    statusNote: "Finished",
     serviceType: "Weekly Service",
-    ph: "7.4",
-    chlorine: "3.0 ppm",
-    alkalinity: "90 ppm",
+    phStatus: "In range",
+    chlorineStatus: "In range",
+    alkalinityStatus: "In range",
     dosingNote: "In target range",
-    addedChemical: "0.5 gal liquid chlorine",
+    addedChemical: "Liquid chlorine logged",
     poolNote: "Cleared skimmer basket, brushed steps.",
     checklist: ["Skim surface", "Brush walls & steps", "Empty baskets", "Log photo"],
     initialStatus: "done",
   },
   {
     id: "palm",
-    order: 2,
-    address: "3814 N Palm Ave",
+    address: "N Palm Ave",
     neighborhood: "Old Fig Garden",
-    gateCode: "#1904",
-    driveTime: "8 min drive",
+    gateNote: "Gate code saved",
+    statusNote: "Next stop",
     serviceType: "Weekly + Filter Check",
-    ph: "7.8",
-    chlorine: "1.5 ppm",
-    alkalinity: "85 ppm",
+    phStatus: "High",
+    chlorineStatus: "Low",
+    alkalinityStatus: "In range",
     dosingNote: "Add acid & chlorine",
-    addedChemical: "12 oz muriatic acid · 1 gal Cl",
+    addedChemical: "Acid & chlorine logged",
     poolNote: "Side gate latches tight. Dog stays inside.",
-    checklist: ["Test water", "Check filter PSI", "Dose chemicals", "Send report"],
+    checklist: ["Test water", "Check filter pressure", "Dose chemicals", "Send report"],
     initialStatus: "active",
   },
   {
     id: "herndon",
-    order: 3,
-    address: "605 W Herndon Ave",
+    address: "W Herndon Ave",
     neighborhood: "Northwest Fresno",
-    gateCode: "Open latch",
-    driveTime: "11 min drive",
+    gateNote: "Open latch",
+    statusNote: "Upcoming",
     serviceType: "Weekly Service",
-    ph: "7.3",
-    chlorine: "2.8 ppm",
-    alkalinity: "95 ppm",
+    phStatus: "In range",
+    chlorineStatus: "In range",
+    alkalinityStatus: "In range",
     dosingNote: "In target range",
-    addedChemical: "2 tabs in floater",
+    addedChemical: "Floater tablets checked",
     poolNote: "Check salt cell display before leaving.",
     checklist: ["Skim surface", "Empty baskets", "Inspect salt cell", "Log photo"],
     initialStatus: "upcoming",
   },
   {
     id: "nees",
-    order: 4,
-    address: "2291 E Nees Ave",
+    address: "E Nees Ave",
     neighborhood: "Woodward Park",
-    gateCode: "#7730",
-    driveTime: "14 min drive",
+    gateNote: "Gate code saved",
+    statusNote: "Later stop",
     serviceType: "Filter Clean Bid",
-    ph: "7.5",
-    chlorine: "3.2 ppm",
-    alkalinity: "100 ppm",
+    phStatus: "In range",
+    chlorineStatus: "In range",
+    alkalinityStatus: "In range",
     dosingNote: "In target range",
     addedChemical: "No adjustment needed",
     poolNote: "Snap grid photo for owner bid approval.",
@@ -192,7 +187,7 @@ export default function TodayRoutePhoneMockup() {
           </div>
 
           <p className="text-[length:var(--text-small)] leading-[1.5] text-white/65">
-            Sample Fresno route stops shown for preview only.
+            Preview of a tech’s daily route screen.
           </p>
         </div>
 
@@ -201,7 +196,7 @@ export default function TodayRoutePhoneMockup() {
             <div className="overflow-hidden rounded-[2rem] bg-background text-foreground">
               {/* Phone status bar */}
               <div className="flex items-center justify-between bg-card px-5 pb-2 pt-3 text-[11px] font-medium text-foreground">
-                <span>8:12</span>
+                <span className="text-muted-foreground">ChlorDesk</span>
                 <div aria-hidden="true" className="h-[18px] w-[72px] rounded-full bg-[#132231]" />
                 <button
                   type="button"
@@ -228,14 +223,14 @@ export default function TodayRoutePhoneMockup() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
-                      Route 2 · Fresno
+                      Daily route
                     </p>
                     <h3 className="font-[family-name:var(--font-heading)] text-[1.45rem] leading-[1.15] tracking-[-0.03em] text-foreground">
                       Today
                     </h3>
                   </div>
                   <div className="rounded-full bg-background px-2.5 py-1 text-[11px] font-medium text-foreground ring-1 ring-border">
-                    {completedCount} of {SAMPLE_STOPS.length} done
+                    {completedCount === SAMPLE_STOPS.length ? "Route complete" : "In progress"}
                   </div>
                 </div>
 
@@ -290,7 +285,11 @@ export default function TodayRoutePhoneMockup() {
                               : "bg-background text-muted-foreground ring-1 ring-border"
                         }`}
                       >
-                        {done ? <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" /> : stop.order}
+                        {done ? (
+                          <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                        ) : (
+                          <span className={`size-2 rounded-full ${active ? "bg-white" : "bg-muted-foreground/50"}`} aria-hidden="true" />
+                        )}
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className={`truncate text-[12.5px] font-medium leading-[1.25] ${done ? "text-muted-foreground line-through" : "text-foreground"}`}>
@@ -299,7 +298,7 @@ export default function TodayRoutePhoneMockup() {
                         <div className="mt-0.5 flex items-center gap-2 text-[10.5px] text-muted-foreground">
                           <span className="inline-flex items-center gap-0.5 font-medium text-deep">
                             <KeyRound className="size-2.5" strokeWidth={2} aria-hidden="true" />
-                            {stop.gateCode}
+                            {stop.gateNote}
                           </span>
                           <span>·</span>
                           <span className="truncate">{stop.serviceType}</span>
@@ -329,16 +328,16 @@ export default function TodayRoutePhoneMockup() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-[13px] font-semibold leading-[1.25] text-foreground">
-                          Stop {selectedStop.order}: {selectedStop.address}
+                          {selectedStop.address}
                         </p>
                         <p className="mt-0.5 flex items-center gap-1 text-[10.5px] text-muted-foreground">
                           <MapPin className="size-3 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                          {selectedStop.neighborhood} · {selectedStop.driveTime}
+                          {selectedStop.neighborhood} · {isDone ? "Finished" : selectedStop.statusNote}
                         </p>
                       </div>
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-background px-2 py-0.5 text-[10px] font-medium text-deep ring-1 ring-border">
                         <Navigation className="size-2.5" strokeWidth={2} aria-hidden="true" />
-                        Route
+                        Directions
                       </span>
                     </div>
 
@@ -346,18 +345,18 @@ export default function TodayRoutePhoneMockup() {
                     <div className="mt-2.5 grid grid-cols-3 gap-1.5">
                       <div className="rounded-xl bg-background px-2 py-1.5 text-center ring-1 ring-border/70">
                         <p className="text-[9.5px] text-muted-foreground">pH</p>
-                        <p className="text-[12.5px] font-semibold text-foreground">{selectedStop.ph}</p>
-                        <p className="text-[9px] text-muted-foreground">7.2–7.6</p>
+                        <p className="text-[11.5px] font-semibold text-foreground">{selectedStop.phStatus}</p>
+                        <p className="text-[9px] text-muted-foreground">Target check</p>
                       </div>
                       <div className="rounded-xl bg-background px-2 py-1.5 text-center ring-1 ring-border/70">
                         <p className="text-[9.5px] text-muted-foreground">Free Cl</p>
-                        <p className="text-[12.5px] font-semibold text-foreground">{selectedStop.chlorine}</p>
-                        <p className="text-[9px] text-muted-foreground">2–4 ppm</p>
+                        <p className="text-[11.5px] font-semibold text-foreground">{selectedStop.chlorineStatus}</p>
+                        <p className="text-[9px] text-muted-foreground">Target check</p>
                       </div>
                       <div className="rounded-xl bg-background px-2 py-1.5 text-center ring-1 ring-border/70">
                         <p className="text-[9.5px] text-muted-foreground">Alk</p>
-                        <p className="text-[12.5px] font-semibold text-foreground">{selectedStop.alkalinity}</p>
-                        <p className="text-[9px] text-muted-foreground">80–120</p>
+                        <p className="text-[11.5px] font-semibold text-foreground">{selectedStop.alkalinityStatus}</p>
+                        <p className="text-[9px] text-muted-foreground">Target check</p>
                       </div>
                     </div>
 

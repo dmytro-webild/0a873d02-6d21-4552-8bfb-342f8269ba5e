@@ -113,7 +113,6 @@ export default function PricingPage() {
                 />
                 <div className="mt-2 flex justify-between text-[length:var(--text-small)] text-muted-foreground">
                   <span>2 techs</span>
-                  <span>12 techs</span>
                   <span>25 techs</span>
                 </div>
               </div>
@@ -160,7 +159,7 @@ export default function PricingPage() {
               </ul>
 
               <SmartLink href="/contact" className="btn-primary btn-lime w-full">
-                Join early access
+                Join the early access list
               </SmartLink>
             </div>
           </Reveal>

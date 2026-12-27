@@ -48,34 +48,36 @@ const PERMISSION_ROWS: { feature: string; owner: boolean; office: boolean; tech:
 ];
 
 const SAMPLE_PARTS = [
-  { name: "DE Filter Grid Set (48 sq ft)", category: "Filtration", unit: "Set", note: "Common seasonal replacement" },
+  { name: "DE Filter Grid Set", category: "Filtration", unit: "Set", note: "Common seasonal replacement" },
   { name: "Shaft Seal Kit — Variable Speed", category: "Pumps", unit: "Each", note: "Ready for repair bids" },
   { name: "Salt Cell Cleaning Stand", category: "Sanitizing", unit: "Each", note: "Standard truck stock" },
-  { name: "2-Way Diverter Valve O-Ring Pack", category: "Plumbing", unit: "Pack", note: "Quick add on stop logs" },
+  { name: "Diverter Valve O-Ring Pack", category: "Plumbing", unit: "Pack", note: "Quick add on stop logs" },
 ];
+
+type ReadingLevel = "low" | "in-range" | "high";
 
 const WATER_WASH =
   "https://img.b2bpic.net/free-photo/sunlight-surface-tranquil-underwater-color_1203-5650.jpg";
 
 export default function FeaturesPage() {
   const [offlineMode, setOfflineMode] = useState(true);
-  const [phValue, setPhValue] = useState(7.8);
-  const [clValue, setClValue] = useState(1.5);
+  const [phLevel, setPhLevel] = useState<ReadingLevel>("high");
+  const [clLevel, setClLevel] = useState<ReadingLevel>("low");
   const [activeRole, setActiveRole] = useState<RoleKey>("tech");
 
   const phStatus =
-    phValue < 7.2
-      ? { label: "Low — raise pH", tone: "bg-[#fff4e5] text-[#8a4b00]" }
-      : phValue > 7.6
-        ? { label: "High — add acid to lower toward 7.4", tone: "bg-[#fff4e5] text-[#8a4b00]" }
-        : { label: "In target range (7.2–7.6)", tone: "bg-[#eaf7f0] text-[#17593a]" };
+    phLevel === "low"
+      ? { label: "Low — add pH increaser toward your target range", tone: "bg-[#fff4e5] text-[#8a4b00]" }
+      : phLevel === "high"
+        ? { label: "High — add acid to bring pH back into target range", tone: "bg-[#fff4e5] text-[#8a4b00]" }
+        : { label: "In target range — no adjustment needed", tone: "bg-[#eaf7f0] text-[#17593a]" };
 
   const clStatus =
-    clValue < 2.0
-      ? { label: "Low — add sanitizer toward 3.0 ppm", tone: "bg-[#fff4e5] text-[#8a4b00]" }
-      : clValue > 4.0
+    clLevel === "low"
+      ? { label: "Low — add sanitizer to reach your target range", tone: "bg-[#fff4e5] text-[#8a4b00]" }
+      : clLevel === "high"
         ? { label: "High — hold dosing and retest next stop", tone: "bg-[#e8f4fc] text-deep" }
-        : { label: "In target range (2.0–4.0 ppm)", tone: "bg-[#eaf7f0] text-[#17593a]" };
+        : { label: "In target range — log reading and continue", tone: "bg-[#eaf7f0] text-[#17593a]" };
 
   return (
     <>
@@ -121,7 +123,7 @@ export default function FeaturesPage() {
           <Reveal className="flex flex-col items-start gap-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground ring-1 ring-border">
               <CloudOff className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              01 · Offline Field App
+              Offline Field App
             </span>
             <h2 className="text-[length:var(--text-h1)] leading-[1.15] tracking-[var(--heading-tracking)]">
               Tech phone app that works with no signal and syncs later.
@@ -167,9 +169,9 @@ export default function FeaturesPage() {
 
             <div className="mt-5 flex flex-col gap-3">
               {[
-                { label: "Stop 1 · 1420 E Bullard Ave", detail: "pH 7.4, Cl 3.0, 1 photo" },
-                { label: "Stop 2 · 3814 N Palm Ave", detail: "Acid added, filter PSI logged" },
-                { label: "Stop 3 · 605 W Herndon Ave", detail: "Side gate note updated" },
+                { label: "E Bullard Ave", detail: "Readings and pool photo saved" },
+                { label: "N Palm Ave", detail: "Chemicals added and filter check logged" },
+                { label: "W Herndon Ave", detail: "Side gate note updated" },
               ].map((row) => (
                 <div key={row.label} className="flex items-center justify-between gap-3 rounded-[var(--radius-image)] bg-background px-4 py-3 ring-1 ring-border/70">
                   <div className="min-w-0">
@@ -206,18 +208,27 @@ export default function FeaturesPage() {
           <Reveal className="order-2 rounded-[var(--radius-card)] bg-card p-6 ring-1 ring-border sm:p-8 lg:order-1">
             <div className="flex flex-col gap-3">
               {[
-                { n: "1", addr: "1420 E Bullard Ave", code: "#4821", note: "East side wooden gate" },
-                { n: "2", addr: "3814 N Palm Ave", code: "#1904", note: "Dog stays indoors" },
-                { n: "3", addr: "605 W Herndon Ave", code: "Open latch", note: "Filter pad behind shed" },
+                { label: "First", addr: "E Bullard Ave", code: "Gate code saved", note: "East side wooden gate", done: true },
+                { label: "Next", addr: "N Palm Ave", code: "Gate code saved", note: "Dog stays indoors", done: false },
+                { label: "Later", addr: "W Herndon Ave", code: "Open latch", note: "Filter pad behind shed", done: false },
               ].map((s, idx) => (
                 <div
-                  key={s.n}
+                  key={s.addr}
                   className={`flex items-center gap-4 rounded-[var(--radius-image)] p-4 ring-1 ${
                     idx === 1 ? "bg-[#f0f7ff] ring-accent/40" : "bg-background ring-border/70"
                   }`}
                 >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[length:var(--text-small)] font-semibold text-primary-foreground">
-                    {s.n}
+                  <span
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-full ${
+                      s.done ? "bg-accent text-white" : idx === 1 ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground ring-1 ring-border"
+                    }`}
+                    aria-label={s.label}
+                  >
+                    {s.done ? (
+                      <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
+                    ) : (
+                      <span className={`size-2 rounded-full ${idx === 1 ? "bg-white" : "bg-muted-foreground/50"}`} aria-hidden="true" />
+                    )}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[length:var(--text-body)] font-medium text-foreground">{s.addr}</p>
@@ -242,7 +253,7 @@ export default function FeaturesPage() {
           <Reveal delay={0.08} className="order-1 flex flex-col items-start gap-4 lg:order-2">
             <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground ring-1 ring-border">
               <MapPin className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              02 · Daily Routes
+              Daily Routes
             </span>
             <h2 className="text-[length:var(--text-h1)] leading-[1.15] tracking-[var(--heading-tracking)]">
               Daily routes with stop order, gate codes, and directions.
@@ -260,7 +271,7 @@ export default function FeaturesPage() {
           <Reveal className="flex flex-col items-start gap-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground ring-1 ring-border">
               <Camera className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              03 · Every Stop
+              Every Stop
             </span>
             <h2 className="text-[length:var(--text-h1)] leading-[1.15] tracking-[var(--heading-tracking)]">
               Chemical readings, chemicals added, photos, and notes.
@@ -314,7 +325,7 @@ export default function FeaturesPage() {
             <Reveal className="flex flex-col items-start gap-4">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-[length:var(--text-label)] text-white ring-1 ring-white/25">
                 <Droplets className="size-4" strokeWidth={1.75} aria-hidden="true" />
-                04 · Dosing Help
+                Dosing Help
               </span>
               <h2 className="text-[length:var(--text-h1)] leading-[1.15] tracking-[var(--heading-tracking)] text-white">
                 Dosing help with target ranges built in.
@@ -323,54 +334,74 @@ export default function FeaturesPage() {
                 Help newer techs avoid guesswork during hot summer weeks. ChlorDesk flags out-of-range readings and keeps your target ranges visible right where readings are entered.
               </p>
               <p className="text-[length:var(--text-small)] text-white/60">
-                Adjust the sample sliders to preview how target-range feedback reads poolside.
+                Pick a reading status to preview how plain-language dosing guidance appears poolside.
               </p>
             </Reveal>
 
             <Reveal delay={0.08} className="rounded-[var(--radius-card)] bg-card p-6 text-card-foreground shadow-[0_2rem_4rem_-1.5rem_rgba(0,12,28,0.5)] sm:p-8">
-              <h3 className="text-[length:calc(var(--text-h3)*0.85)] leading-[1.25]">Sample target-range check</h3>
+              <h3 className="text-[length:calc(var(--text-h3)*0.85)] leading-[1.25]">Target-range feedback preview</h3>
 
               <div className="mt-6 flex flex-col gap-5">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="ph-slider" className="text-[length:var(--text-body)] font-medium">pH reading</label>
-                    <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-none text-deep">
-                      {phValue.toFixed(1)}
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[length:var(--text-body)] font-medium">pH reading</p>
+                    <div className="flex items-center gap-1.5" role="group" aria-label="pH reading status">
+                      {(
+                        [
+                          { id: "low", label: "Low" },
+                          { id: "in-range", label: "In range" },
+                          { id: "high", label: "High" },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setPhLevel(opt.id)}
+                          aria-pressed={phLevel === opt.id}
+                          className={`cursor-pointer rounded-full px-3 py-1 text-[length:var(--text-small)] font-medium transition-colors ${
+                            phLevel === opt.id
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-background text-foreground ring-1 ring-border hover:bg-muted"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <input
-                    id="ph-slider"
-                    type="range"
-                    min={6.8}
-                    max={8.2}
-                    step={0.1}
-                    value={phValue}
-                    onChange={(e) => setPhValue(Number(e.target.value))}
-                    className="mt-3 w-full cursor-pointer accent-[#007acc]"
-                  />
-                  <p className={`mt-2 inline-flex rounded-full px-3 py-1 text-[length:var(--text-small)] font-medium ${phStatus.tone}`}>
+                  <p className={`mt-3 inline-flex rounded-full px-3 py-1 text-[length:var(--text-small)] font-medium ${phStatus.tone}`}>
                     {phStatus.label}
                   </p>
                 </div>
 
                 <div className="border-t border-border pt-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="cl-slider" className="text-[length:var(--text-body)] font-medium">Free chlorine (ppm)</label>
-                    <span className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-none text-deep">
-                      {clValue.toFixed(1)}
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[length:var(--text-body)] font-medium">Free chlorine</p>
+                    <div className="flex items-center gap-1.5" role="group" aria-label="Free chlorine status">
+                      {(
+                        [
+                          { id: "low", label: "Low" },
+                          { id: "in-range", label: "In range" },
+                          { id: "high", label: "High" },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setClLevel(opt.id)}
+                          aria-pressed={clLevel === opt.id}
+                          className={`cursor-pointer rounded-full px-3 py-1 text-[length:var(--text-small)] font-medium transition-colors ${
+                            clLevel === opt.id
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-background text-foreground ring-1 ring-border hover:bg-muted"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <input
-                    id="cl-slider"
-                    type="range"
-                    min={0.5}
-                    max={6.0}
-                    step={0.5}
-                    value={clValue}
-                    onChange={(e) => setClValue(Number(e.target.value))}
-                    className="mt-3 w-full cursor-pointer accent-[#007acc]"
-                  />
-                  <p className={`mt-2 inline-flex rounded-full px-3 py-1 text-[length:var(--text-small)] font-medium ${clStatus.tone}`}>
+                  <p className={`mt-3 inline-flex rounded-full px-3 py-1 text-[length:var(--text-small)] font-medium ${clStatus.tone}`}>
                     {clStatus.label}
                   </p>
                 </div>
@@ -386,7 +417,7 @@ export default function FeaturesPage() {
           <Reveal className="flex flex-col items-start gap-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground ring-1 ring-border">
               <Wrench className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              05 · Repairs & Bids
+              Repairs & Bids
             </span>
             <h2 className="text-[length:var(--text-h1)] leading-[1.15] tracking-[var(--heading-tracking)]">
               Filter cleans, repairs, and bids — with owner approval for big bids.
@@ -397,11 +428,11 @@ export default function FeaturesPage() {
           </Reveal>
 
           <Reveal delay={0.08} className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-card p-6 ring-1 ring-border sm:p-8">
-            <p className="text-[length:var(--text-small)] font-medium text-muted-foreground">Sample bid workflow</p>
+            <p className="text-[length:var(--text-small)] font-medium text-muted-foreground">Bid workflow</p>
             {[
-              { step: "1. Tech logs issue", detail: "Snaps photo of torn filter grid & attaches part", status: "Field" },
-              { step: "2. Owner reviews bid", detail: "Big-ticket quotes wait for owner approval", status: "Approval" },
-              { step: "3. Ready for customer", detail: "Sent cleanly once approved by the owner", status: "Approved" },
+              { step: "Tech logs issue", detail: "Snaps photo of torn filter grid & attaches part", status: "Field" },
+              { step: "Owner reviews bid", detail: "Big-ticket quotes wait for owner approval", status: "Approval" },
+              { step: "Ready for customer", detail: "Sent cleanly once approved by the owner", status: "Approved" },
             ].map((item, idx) => (
               <div key={item.step} className="flex items-start justify-between gap-4 rounded-[var(--radius-image)] bg-background p-4 ring-1 ring-border/70">
                 <div className="min-w-0">
@@ -427,7 +458,7 @@ export default function FeaturesPage() {
           <Reveal id="visit-reports" className="scroll-mt-24 flex flex-col gap-5 rounded-[var(--radius-card)] bg-card p-[clamp(1.75rem,3vw,2.5rem)] ring-1 ring-border">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-background px-3.5 py-1 text-[length:var(--text-label)] text-foreground ring-1 ring-border">
               <FileText className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              06 · Visit Reports
+              Visit Reports
             </span>
             <h2 className="text-[length:var(--text-h2)] leading-[1.2] tracking-[var(--heading-tracking)]">
               Customer visit reports
@@ -456,7 +487,7 @@ export default function FeaturesPage() {
           <Reveal id="parts-pricing" delay={0.08} className="scroll-mt-24 flex flex-col gap-5 rounded-[var(--radius-card)] bg-card p-[clamp(1.75rem,3vw,2.5rem)] ring-1 ring-border">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-background px-3.5 py-1 text-[length:var(--text-label)] text-foreground ring-1 ring-border">
               <Package className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              07 · Parts & Pricing
+              Parts & Pricing
             </span>
             <h2 className="text-[length:var(--text-h2)] leading-[1.2] tracking-[var(--heading-tracking)]">
               Parts list and pricing
@@ -487,7 +518,7 @@ export default function FeaturesPage() {
           <Reveal className="mx-auto flex max-w-[44rem] flex-col items-center gap-4 text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground ring-1 ring-border">
               <ShieldCheck className="size-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
-              08 · Roles & Permissions
+              Roles & Permissions
             </span>
             <h2 className="text-[length:var(--text-h1)] leading-[1.15] tracking-[var(--heading-tracking)]">
               Each tech sees only what they need.
@@ -582,7 +613,7 @@ export default function FeaturesPage() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <SmartLink href="/contact" className="btn-primary btn-lime">
-                Join early access
+                Join the early access list
               </SmartLink>
               <SmartLink href="/pricing" className="btn-secondary">
                 See pricing

@@ -273,8 +273,8 @@ export default function FeaturesPage() {
           <Reveal delay={0.08} className="overflow-hidden rounded-[var(--radius-card)] bg-card p-3 ring-1 ring-border">
             <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-image)]">
               <Media
-                src="photo://clear blue backyard swimming pool freshly cleaned sunlit water"
-                alt="Freshly cleaned backyard swimming pool with clear blue sunlit water"
+                src="https://img.b2bpic.net/free-photo/swimming-pool_74190-6507.jpg"
+                alt="Swimming pool"
                 className="size-full object-cover"
                 loading="lazy"
                 decoding="async"

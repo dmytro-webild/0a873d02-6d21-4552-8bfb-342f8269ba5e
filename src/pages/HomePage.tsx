@@ -18,7 +18,6 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
           className="bg-transparent"
-          tag="Built in Fresno, CA · For 2 to 25 tech crews"
           title="Run your pool routes, not your paperwork."
           description="Simple pool service management software for small and mid-size pool companies — offline-ready for the field and clear for the office."
           primaryButton={{

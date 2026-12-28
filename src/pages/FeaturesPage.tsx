@@ -17,11 +17,21 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import MakroTitle from "@/components/kit/MakroTitle";
 import Reveal from "@/components/kit/Reveal";
 import SmartLink from "@/components/kit/SmartLink";
 import Media from "@/components/kit/Media";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
+
+const HERO_TUNNEL_SCREENS = [
+  "https://img.b2bpic.net/free-photo/swimming-pool_74190-6507.jpg",
+  "https://img.b2bpic.net/free-photo/sunlight-surface-tranquil-underwater-color_1203-5650.jpg",
+  "https://img.b2bpic.net/free-photo/high-angle-young-man-pool-holding-mobile_23-2148326766.jpg",
+  "https://img.b2bpic.net/free-photo/woman-holding-smartphone-with-blank-white-screen_273609-14338.jpg",
+  "https://img.b2bpic.net/free-photo/beautiful-outdoor-swimming-pool-with-bed-deck-chair-umbrella-resort-travel-vacation_74190-7923.jpg",
+  "https://img.b2bpic.net/free-photo/friends-sitting-pool_23-2147814691.jpg",
+  "https://img.b2bpic.net/free-photo/view-water-motion_23-2150787062.jpg",
+];
 
 const JUMP_LINKS = [
   { id: "offline-app", label: "Offline app" },
@@ -84,38 +94,15 @@ export default function FeaturesPage() {
       <ScrollToneBackdrop />
 
       {/* Page Hero */}
-      <section
-        data-section="features-hero"
-        className="relative isolate overflow-hidden pb-[clamp(3rem,6vw,5rem)] pt-[clamp(6.5rem,10vw,9rem)] text-foreground"
-      >
-        <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
-          <p className="rounded-full bg-card px-4 py-1.5 text-[length:var(--text-label)] leading-[1.5] text-card-foreground shadow-[0_0.5rem_1.5rem_-0.75rem_color-mix(in_srgb,var(--deep)_18%,transparent)] ring-1 ring-border">
-            Features
-          </p>
-          <MakroTitle
-            tag="h1"
-            immediate
-            byLine
-            text="Every tool a working pool crew actually needs."
-            className="mt-5 max-w-[15ch] text-[length:var(--text-display)] leading-[1.12] tracking-[var(--heading-tracking)]"
-          />
-          <p className="mt-5 max-w-[38rem] text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
-            Built for small and mid-size pool service companies running 2 to 25 field techs — fast on a wet phone screen in the backyard, organized on the office desktop.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-            {JUMP_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className="rounded-full bg-card px-3.5 py-1.5 text-[length:var(--text-small)] text-foreground ring-1 ring-border transition-colors hover:bg-deep hover:text-white hover:ring-deep"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ScreenWellHero
+        dataSection="features-hero"
+        screens={HERO_TUNNEL_SCREENS}
+        eyebrow="Features"
+        title="Every tool a working pool crew actually needs."
+        description="Built for small and mid-size pool service companies running 2 to 25 field techs — fast on a wet phone screen in the backyard, organized on the office desktop."
+        jumpLinks={JUMP_LINKS}
+        length={2.6}
+      />
 
       {/* Feature 1: Offline-first tech app */}
       <section id="offline-app" data-section="offline-app" className="scroll-mt-24 py-[clamp(3rem,5vw,4.5rem)]">
